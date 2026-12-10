@@ -11,3 +11,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 .copy-line{display:block}.catalog-error{padding-block:40px}.catalog-error button{margin-top:15px}
+
+/* Direct entry points to the implemented product samples. */
+.sample-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.sample-links .button{justify-content:center;min-width:180px;font-size:14px}.product-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}.product-copy .product-actions .text-link{margin-top:0}
+@media(max-width:760px){.sample-links .button{flex:1 1 180px}.product-actions{row-gap:12px}}
