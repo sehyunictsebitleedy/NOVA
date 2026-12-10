@@ -43,7 +43,7 @@ onMounted(() => {
         <h3><span v-for="line in product.headline" :key="line" class="copy-line">{{ line }}</span></h3>
         <p><span v-for="line in product.description" :key="line" class="copy-line">{{ line }}</span></p>
         <ul><li v-for="feature in product.features" :key="feature">{{ feature }}</li></ul>
-        <a href="#workspace" class="text-link">함께 쓰는 모습 <span aria-hidden="true">↗</span></a>
+        <div class="product-actions"><NuxtLink v-if="product.id === 'ux' || product.id === 'grid'" :to="`/${product.id}`" class="text-link">{{ product.name }} 샘플 바로가기</NuxtLink><a href="#workspace" class="text-link">함께 쓰는 모습 <span aria-hidden="true">↗</span></a></div>
       </div>
       <figure><img :src="product.image" width="1032" height="680" :alt="product.alt" :loading="product.id === 'ux' ? 'eager' : 'lazy'" :fetchpriority="product.id === 'ux' ? 'high' : 'auto'"><figcaption>{{ product.caption }}</figcaption></figure>
     </div>
