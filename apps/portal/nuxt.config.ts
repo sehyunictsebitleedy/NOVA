@@ -1,5 +1,5 @@
 export default defineNuxtConfig({
-  extends: ['@sebit-nova/grid'],
+  extends: ['@sebit-nova/grid', '@sebit-nova/chart'],
   compatibilityDate: '2026-11-14',
   devtools: { enabled: false },
   css: ['~/assets/css/site.css'],

@@ -199,6 +199,8 @@ Nexus·Sentinel·API-On은 echarts를 **선언만 하고 손코딩 SVG로 우회
 | SVG 시계열(req/err) | API-On `sla.vue:344-385` | ECharts line 2계열 |
 | SVG 라인 | Nexus `monitor/index.vue` | ECharts line |
 
+> **보정(2026-12-11)**: NOVA Chart 1차는 Grid·UX와 같은 동작 기준(장식용 등장 효과 없음, 값 변경 시 200ms 전환 · [데모 벤치마크](nova-chart-demo-benchmark.md) D5)을 따른다. 따라서 "애니 도넛"의 순차 등장은 기본 제공하지 않고, 꼭 필요한 화면은 `extend.series`로 animationDelay를 지정한다. 임계선 라인은 `referenceLines`, 2계열 시계열·단순 라인은 기본 line으로 커버한다.
+
 → **효과**: 3개 플래그십이 손코딩 SVG를 유지보수하는 부채를 NOVA Chart 단일 엔진으로 흡수(메타룰 §0 "공통으로 관리" 실현).
 
 ### 4-C. softbowl엔 있고 우리엔 없음(NOVA 신규 — ECharts 6.0로 채움)
@@ -215,6 +217,7 @@ Nexus·Sentinel·API-On은 echarts를 **선언만 하고 손코딩 SVG로 우회
 
 ## 5. 미확인·리스크
 
+- **softbowl 실목록 확인(2026-11-30)**: 데모 메뉴 8분류 42항목 — [Chart 데모 벤치마크](nova-chart-demo-benchmark.md) §2-2. 아래 원문은 작성 당시 기록.
 - **softbowl 41종 실목록 미확인**: 2차출처(spec §21)만. §4 매핑은 카테고리 단위 — 1차 사이트 fetch 시 재대조 권장(`nova-superiority-benchmark.md` U4/근거 [C]).
 - **Origin 대시보드 실연결 부재**: OriginChart 래퍼+plugin(Gauge/Graph 포함)은 완비이나 현 `pages/*`에서 소비 0건. "자산은 있으나 화면 연결은 레거시/미완" → 하베스트 시 래퍼는 쓰되 실사용 화면은 신규 필요.
 - **버전 파편화**: ECharts 6(Origin/PROVE) vs 5.6(나머지), vue-echarts 8 vs 7. NOVA=ECharts6 확정이므로 **6 계열 코드(Origin/PROVE)를 정본**으로, 5.6 계열은 옵션만 이식(API 호환 확인 필요).

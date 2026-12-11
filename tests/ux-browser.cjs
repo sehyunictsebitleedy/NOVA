@@ -1,6 +1,6 @@
 const fs=require('node:fs');const base=process.env.NOVA_TEST_URL||'http://127.0.0.1:4000';fs.mkdirSync('test-artifacts/ux',{recursive:true});
 const{chromium}=require('@playwright/test');const assert=require('node:assert/strict');
-(async()=>{const b=await chromium.launch();try{const p=await b.newPage({viewport:{width:1440,height:1050}}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.text().includes('Hydration'))errors.push(m.text())});await p.goto(base+'/ux');
+(async()=>{const b=await chromium.launch(process.env.NOVA_BROWSER_CHANNEL?{channel:process.env.NOVA_BROWSER_CHANNEL}:{});try{const p=await b.newPage({viewport:{width:1440,height:1050}}),errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.text().includes('Hydration'))errors.push(m.text())});await p.goto(base+'/ux');
 const main=p.locator('#ux-main'),preview=()=>main.locator('.ux-preview:visible');
 async function choose(id){console.log('Open',id);await p.goto(base+'/ux?component='+id);await preview().locator('.ux-example').waitFor();await p.waitForLoadState('networkidle');}
 // All catalog entries must SSR-render an actual preview without runtime errors.

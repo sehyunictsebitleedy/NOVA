@@ -47,6 +47,7 @@ packages/
   ux/nuxt.config.ts               Nuxt UI v4·Tailwind v4 기반 Layer
   ux/app/                         테마·Gateway composable·페이지 인증 미들웨어
   ux/server/                      서명검증·RBAC·동일 출처·Gateway 유틸리티
+  chart/                          ECharts 6 기반 Chart Layer(NovaChart·설정 변환·데모 프리셋)
 scripts/prepare-assets.mjs         공개 자산 허용 목록 준비
 tests/                            서버 단위·HTTP·Nitro 통합 테스트
 site/                             기존 정적 시안·공개 자산 원본 보존

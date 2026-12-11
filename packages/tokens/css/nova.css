@@ -9,6 +9,8 @@
   --nova-button: #b7a2eb;
   --nova-button-text: #21182f;
   --nova-font-family: 'NOVA Pretendard', 'Malgun Gothic', Arial, sans-serif;
+  /* 공통 동작 시간. 소개 사이트 버튼·링크의 .2s 전환과 같은 값이다. */
+  --nova-motion-duration: 200ms;
 }
 :root[data-theme='light'] {
   color-scheme: light;
