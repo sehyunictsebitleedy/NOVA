@@ -19,7 +19,9 @@ export function readChartTheme(element: Element = document.documentElement): Nov
     surface: token('--nova-surface', mode === 'light' ? '#efedf3' : '#1d1d22'),
     background: token('--nova-bg', mode === 'light' ? '#f8f8fa' : '#151518'),
     primary: token('--nova-primary', mode === 'light' ? '#67479a' : '#b7a2eb'),
-    font: token('--nova-font-family', 'sans-serif'),
+    // ECharts SVG serialization embeds CSS in double-quoted XML attributes.
+    // Preserve quoted font names with single quotes so exported SVG stays valid.
+    font: token('--nova-font-family', 'sans-serif').replaceAll('"', "'"),
     motion: parseMotion(token('--nova-motion-duration', '200ms')),
   }
 }
