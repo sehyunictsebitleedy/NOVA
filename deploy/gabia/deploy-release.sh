@@ -26,7 +26,7 @@ for attempt in $(seq 1 30); do
   sleep 1
 done
 [[ "$ready" = true ]] || { echo 'Candidate health failed; production unchanged.'; exit 1; }
-for path in / /ux /grid; do curl --fail --silent --max-time 20 "http://127.0.0.1:4002$path" >/dev/null; done
+for path in / /ux /grid /chart; do curl --fail --silent --max-time 20 "http://127.0.0.1:4002$path" >/dev/null; done
 kill "$candidate"
 wait "$candidate" || true
 trap - EXIT
