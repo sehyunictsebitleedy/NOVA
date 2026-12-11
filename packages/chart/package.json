@@ -1,0 +1,1 @@
+{"name":"@sebit-nova/chart","version":"0.1.0","private":true,"type":"module","main":"./nuxt.config.ts","exports":{".":"./nuxt.config.ts","./types":"./shared/types.ts","./core":"./shared/core.ts","./presets":"./shared/presets.ts","./theme":"./shared/theme.ts"},"dependencies":{"@sebit-nova/ux":"0.1.0","echarts":"6.1.0"}}
