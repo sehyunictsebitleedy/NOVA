@@ -20,7 +20,8 @@
                     "dev:static":  "node scripts/serve.mjs",
                     "test:integration":  "node tests/integration.mjs",
                     "test:ux":  "node tests/ux-browser.cjs",
-                    "test:grid":  "node tests/grid-browser.cjs"
+                    "test:grid":  "node tests/grid-browser.cjs",
+                    "test:chart":  "node tests/chart-browser.cjs"
                 },
     "devDependencies":  {
                             "@playwright/test":  "^1.64.0",

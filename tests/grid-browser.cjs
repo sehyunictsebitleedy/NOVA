@@ -1,7 +1,7 @@
 const {chromium,expect}=require('@playwright/test');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const base=process.env.NOVA_TEST_URL||'http://127.0.0.1:4000',artifacts=path.resolve('test-artifacts/grid');fs.mkdirSync(artifacts,{recursive:true});
-(async()=>{const browser=await chromium.launch();try{
+(async()=>{const browser=await chromium.launch(process.env.NOVA_BROWSER_CHANNEL?{channel:process.env.NOVA_BROWSER_CHANNEL}:{});try{
  const page=await browser.newPage({viewport:{width:1500,height:1100}}),errors=[];
  page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(/Hydration/.test(message.text()))errors.push(message.text())});
  await page.goto(base+'/grid');await page.waitForLoadState('networkidle');

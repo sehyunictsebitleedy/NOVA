@@ -15,6 +15,7 @@
                          "vue":  "3.5.45",
                          "vue-router":  "^5.4.0",
                          "zod":  "^4.6.7",
-                         "@sebit-nova/grid":  "0.1.0"
+                         "@sebit-nova/grid":  "0.1.0",
+                         "@sebit-nova/chart":  "0.1.0"
                      }
 }
