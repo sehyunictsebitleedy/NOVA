@@ -12,8 +12,8 @@ printf '%s\n' "$sha" > "$release/REVISION"
 cd "$release"
 echo "Building prod commit $sha in $release"
 npm ci --no-audit --no-fund > "$release/install.log" 2>&1
-npm test > "$release/tests.log" 2>&1
 npm run typecheck > "$release/typecheck.log" 2>&1
+npm test > "$release/tests.log" 2>&1
 NODE_OPTIONS=--max-old-space-size=1024 npm run build > "$release/build.log" 2>&1
 npm run test:integration > "$release/integration.log" 2>&1
 # Test the candidate before switching the live service.
