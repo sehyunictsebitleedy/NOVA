@@ -4,7 +4,7 @@
 
 ## 실행
 
-Node.js 24 이상에서 루트 `npm.cmd ci`, `npm.cmd run dev` 후 http://127.0.0.1:4000/grid 를 엽니다. 기존 UX는 `/ux`입니다. 외부 API 키 없이 동작합니다.
+Node.js 24 이상에서 루트 `npm.cmd ci`, `npm.cmd run dev` 후 http://127.0.0.1:4000/grid 를 엽니다. 다른 데모는 UX `/ux`, Chart `/chart`입니다. 외부 API 키 없이 동작합니다.
 
 ```powershell
 npm.cmd run typecheck
@@ -26,7 +26,7 @@ npm.cmd run test:grid
 | Vue 렌더러 | `packages/grid/app/components/NovaGrid.vue` | 셀 편집·키보드·고정·상태·슬롯 |
 | 데모 앱 | `apps/portal/app/pages/grid.vue` | 예시 데이터와 업무 시나리오, 조회 조건, 확인 대화상자 |
 
-`@sebit-nova/grid` Layer는 기존 UX Layer를 상속하며 Portal은 Grid Layer를 상속합니다. 패키지는 내부 npm workspace로 사용하고 레지스트리에는 배포하지 않았습니다. 기술 기준은 [TanStack Vue Table](https://tanstack.com/table/v8/docs/framework/vue/vue-table)과 [Vue Virtual](https://tanstack.com/virtual/latest/docs/framework/vue/vue-virtual)입니다.
+`@sebit-nova/grid` Layer는 기존 UX Layer를 상속하며 Portal은 Grid·Chart Layer를 상속합니다. 패키지는 내부 npm workspace로 사용하고 레지스트리에는 배포하지 않았습니다. 기술 기준은 [TanStack Vue Table](https://tanstack.com/table/v8/docs/framework/vue/vue-table)과 [Vue Virtual](https://tanstack.com/virtual/latest/docs/framework/vue/vue-virtual)입니다.
 
 ## 이번에 구현한 기능
 

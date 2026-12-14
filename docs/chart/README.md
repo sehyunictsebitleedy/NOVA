@@ -1,6 +1,6 @@
 # NOVA Chart
 
-2026-12-11 기준 Chart 코어 1차 구현입니다. `/chart`에서 생성 예시 데이터로 차트 18종, 옵션 토글, 색상, 기준선, 렌더러 전환, 이미지 저장을 직접 확인합니다. SoftBowl SBChart 데모의 기능과 탐색 구조를 참고했고(코드·디자인·데이터는 쓰지 않음), 화면은 Grid·UX와 같은 NOVA 레이아웃을 따릅니다.
+2026-12-14 문서 확인: Chart 코어 1차는 [운영 `/chart`](http://1.201.110.199:8080/chart)에 배포되어 있습니다. `/chart`에서 생성 예시 데이터로 차트 18종, 옵션 토글, 색상, 기준선, 렌더러 전환, 이미지 저장을 직접 확인합니다. SoftBowl SBChart 데모의 기능과 탐색 구조를 참고했고(코드·디자인·데이터는 쓰지 않음), 화면은 Grid·UX와 같은 NOVA 레이아웃을 따릅니다.
 
 ## 실행
 
@@ -40,7 +40,7 @@ Playwright 브라우저가 없으면 `$env:NOVA_BROWSER_CHANNEL="msedge"`로 설
 | 확장 | `extend`(ECharts 원본 옵션 깊은 합치기), `registerChartType`(새 차트 종류 등록) |
 | 동작 | Grid·UX와 같이 장식용 등장 효과 없음, 값 변경 시 `--nova-motion-duration`(200ms) 전환, 동작 줄이기 설정 존중 |
 | 접근성 | 계열별 무늬·선 모양, 한국어 화면 읽기 요약, 토글 `aria-pressed`, 데이터 표 보기 |
-| 내보내기 | PNG(테마 배경 채움)·SVG 저장. Canvas 렌더러에서는 SVG 저장 비활성화 |
+| 내보내기 | PNG(테마 배경 채움)·SVG 저장. SVG 폰트 따옴표 처리 오류를 수정해 XML 유효성과 PNG 변환을 확인했습니다. Canvas 렌더러에서는 SVG 저장 비활성화 |
 | 개발자 사용 | 사용 코드(NOVA 설정 + 변환된 ECharts option, 함수는 `[함수]` 표기), 공개 API, 등록 예시 |
 
 ## 공개 계약
@@ -70,7 +70,7 @@ interface NovaChartConfig {
 ## 검증
 
 - 단위 테스트 `tests/chart.test.ts`: 데이터 형식, 변환 결정성, 100% 누적, 가로형·범위, 범위형, 접근성, 전 프리셋 양 테마, 오류 메시지, 토글, 서식, 동작 시간, 화면 읽기 요약, 등록형 확장, 기준선, `extend`, 트레이딩 라인, 상태 도넛, 누적 합계.
-- 브라우저 테스트 `tests/chart-browser.cjs`: 18종 렌더링, 기준선·가로형·기본값·색상·데이터 표·PNG/SVG 저장, SVG/Canvas 전환 후 클릭 이벤트, 손익 툴팁, 코드·API 탭, 검색, 6개 화면 폭, 라이트/다크, 모바일 메뉴, 실행·hydration 오류 없음.
+- 브라우저 테스트 `tests/chart-browser.cjs`: 18종 렌더링, 기준선·가로형·기본값·색상·데이터 표·PNG/SVG 저장·다운로드 SVG의 XML 파싱 유효성, SVG/Canvas 전환 후 클릭 이벤트, 손익 툴팁, 코드·API 탭, 검색, 6개 화면 폭, 라이트/다크, 모바일 메뉴, 실행·hydration 오류 없음.
 
 ## 아직 아닌 것
 

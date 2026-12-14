@@ -1,6 +1,6 @@
 # NOVA 백엔드 설정 가이드
 
-기준: 2026-11-14. 현재 구현은 Nuxt 4/Vue 3 소개 사이트와 Nitro BFF 기반입니다.
+기준: 2026-12-14. 현재 구현은 Nuxt 4/Vue 3 소개·UX/Grid/Chart 데모와 Nitro BFF 기반이며 가비아에 배포되어 있습니다.
 설계 ADR-A4·E1·E2·D2의 경계를 적용했습니다. API-On·Nexus를 이 저장소에 복제하거나 DB/OAuth 서버를 새로 만들지 않습니다.
 
 ## 구현된 것과 남은 것
@@ -16,7 +16,7 @@ Nexus의 NOVA 측 입력은 `{ "input": "..." }`이며, 실제 Gateway API가 �
 ## 실행과 환경변수
 
 Node.js 24 이상. 루트에서 `npm.cmd ci`, `npm.cmd run dev` 실행. 기본 주소 http://127.0.0.1:4000.
-소개 페이지는 키 없이 동작합니다.
+소개·UX/Grid/Chart 데모는 키 없이 생성 예시 데이터로 동작합니다.
 
 `apps/portal/.env.example`을 `apps/portal/.env`로 복사하고 외부 연동 값만 입력합니다. 실제 키는 Git에 올리거나 채팅에 붙여넣지 않습니다.
 Nuxt 런타임의 private config에만 매핑되며 `runtimeConfig.public`에는 넣지 않습니다.
@@ -36,7 +36,7 @@ Nuxt 런타임의 private config에만 매핑되며 `runtimeConfig.public`에는
 
 프로덕션 Node 서버는 `.env` 파일을 읽지 않으므로 배포 환경에서 환경변수를 주입합니다.
 `npm.cmd run build` 후 `npm.cmd start`로 실행하며 HOST 기본 127.0.0.1, PORT 기본 4000입니다.
-컨테이너 설정은 Dockerfile에 있습니다. 최종 이미지에는 `.output`만 복사하며 컨테이너 빌드·운영 배포는 이번에 검증하지 않았습니다.
+컨테이너 설정은 Dockerfile에 있습니다. 최종 이미지에는 `.output`만 복사하며 컨테이너 빌드는 미검증입니다. 가비아에서는 Linux Node 서버와 systemd/Nginx로 운영합니다([운영 가이드](../../deploy/gabia/README.md)).
 
 ## 인증 계약
 
@@ -72,9 +72,9 @@ SSR/CSR 화면 접근은 페이지 메타 `minRole`과 검증된 `/api/auth/sess
 
 ## 검증
 
-`npm.cmd test`: 토큰 위조·잘못된 대상/발급자·만료·역할 별칭·쿠키·출처·크기 제한·권한·Gateway 경계 등 21개 테스트.
+`npm.cmd test`: 토큰 위조·잘못된 대상/발급자·만료·역할 별칭·쿠키·출처·크기 제한·권한·Gateway 경계 등 서버 경계를 포함한 전체 단위 테스트 68개(UX·Grid·Chart 포함). 새 설치에서는 타입 검사를 먼저 실행합니다.
 `npm.cmd run typecheck`: Nuxt 앱과 Nitro 서버 타입 검사.
 `npm.cmd run test:integration`: **빌드된 Nitro**를 임시 포트에서 시작하고 로컬 Gateway fixture로 SSO 쿠키→세션→업무 조회→manager Nexus 실행→로그아웃을 검증합니다. 실제 Hub·API-On·Nexus에 연결하지 않습니다.
 브라우저 QA: Vue hydration 경고 없음, 제품 탭·키보드·테마·모바일 메뉴·6개 너비·정적 프로토타입 및 문서/키 파일 비노출 확인.
 
-제품·기능별 데모, DB 저장, 운영 SSO 전체 흐름, 실제 Nexus 실행이 완료되었다는 의미는 아닙니다.
+UX/Grid/Chart 데모와 운영 배포는 완료했으나 DB 저장, 운영 SSO 전체 흐름, 실제 Nexus 실행은 미구현·미연결 범위입니다. 최근 검증과 알려진 문제는 [현재 상태](../CURRENT_STATUS.md)를 확인하세요.
